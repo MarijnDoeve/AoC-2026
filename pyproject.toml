@@ -1,0 +1,17 @@
+[project]
+name = "aoc-2026"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Marijn Doeve", email = "marijn@doeve.me" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "black>=26.10.1",
+    "mypy>=2.4.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
