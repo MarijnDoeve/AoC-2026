@@ -10,7 +10,9 @@ resolution-markers = [
 name = "aoc-2026"
 version = "0.1.0"
 source = { virtual = "." }
-dependencies = [
+
+[package.dev-dependencies]
+dev = [
     { name = "black" },
     { name = "isort" },
     { name = "mypy" },
@@ -18,7 +20,9 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [
+
+[package.metadata.requires-dev]
+dev = [
     { name = "black", specifier = ">=26.10.1" },
     { name = "isort", specifier = ">=9.0.2" },
     { name = "mypy", specifier = ">=2.4.1" },

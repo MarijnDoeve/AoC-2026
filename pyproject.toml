@@ -1,13 +1,10 @@
 [project]
 name = "aoc-2026"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
-authors = [
-    { name = "Marijn Doeve", email = "marijn@doeve.me" }
-]
 requires-python = ">=3.12"
-dependencies = [
+
+[dependency-groups]
+dev = [
     "black>=26.10.1",
     "isort>=9.0.2",
     "mypy>=2.4.1",
