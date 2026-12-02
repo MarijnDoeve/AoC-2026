@@ -1,5 +1,4 @@
 import fileinput
-
 from collections import defaultdict
 
 ids = [int(x) for x in fileinput.input()]
