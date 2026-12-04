@@ -1,5 +1,6 @@
 *.in
 !*.example.in
+!*.example?.in
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
