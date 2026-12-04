@@ -1,19 +1,31 @@
 import fileinput
+from copy import copy
 from itertools import product
-from typing import Iterator
+from typing import Iterator, Sequence
 
 
-def check_rainbow(pattern: tuple[str, ...], barcode: list[str]) -> bool:
+def check_rainbow(pattern: Sequence[str], barcode: Sequence[str]) -> bool:
     for i, colour in enumerate(barcode):
         if colour != "?" and colour != pattern[i % len(pattern)]:
             return False
     return True
 
 
-def pattern_generator(max_length: int = 9) -> Iterator[tuple[str, ...]]:
-    for length in range(1, max_length):
-        for combination in product("roygbv", repeat=length):
-            yield combination
+def better_pattern_generator(barcode: list[str]) -> Iterator[list[str]]:
+    for length in range(1, len(barcode) + 1):
+        pattern_option = barcode[:length]
+
+        n_illegible_colours = pattern_option.count("?")
+        illegible_options = product("roygbv", repeat=n_illegible_colours)
+        if n_illegible_colours == 0:
+            yield pattern_option
+            continue
+
+        for option in illegible_options:
+            new_option: list[str] = copy(pattern_option)
+            for one_coulor in option:
+                new_option[new_option.index("?")] = one_coulor
+            yield new_option
 
 
 barcodes: list[list[str]] = []
@@ -23,11 +35,17 @@ for line in fileinput.input():
 
 total = 0
 for barcode in barcodes:
-    for pattern in pattern_generator():
+    for pattern in better_pattern_generator(barcode):
         if check_rainbow(pattern, barcode):
             total += len(pattern)
             break
 
 print(f"Part 1: {total}")
 
-one_giant_barcode = "".join(["".join(barcode) for barcode in barcodes])
+one_giant_barcode = list("".join(["".join(barcode) for barcode in barcodes]))
+
+
+for pattern in better_pattern_generator(one_giant_barcode):
+    if check_rainbow(pattern, one_giant_barcode):
+        print(f"Part 2: {len(pattern)}")
+        break
