@@ -11,6 +11,19 @@ def check_rainbow(pattern: Sequence[str], barcode: Sequence[str]) -> bool:
     return True
 
 
+def rainbow_checker_and_filler(pattern: list[str], barcode: Sequence[str]) -> bool:
+    for i, colour in enumerate(barcode):
+        if colour == "?":  # colour in patter does not matter
+            pass
+        elif pattern[i % len(pattern)] == "?":  # colour is a colour and no ?
+            # print("Filling in a ", colour)
+            pattern[i % len(pattern)] = colour
+        elif colour != pattern[i % len(pattern)]:
+            # print("fail", "".join(pattern))
+            return False
+    return True
+
+
 def better_pattern_generator(barcode: list[str]) -> Iterator[list[str]]:
     for length in range(1, len(barcode) + 1):
         pattern_option = barcode[:length]
@@ -44,8 +57,7 @@ print(f"Part 1: {total}")
 
 one_giant_barcode = list("".join(["".join(barcode) for barcode in barcodes]))
 
-
-for pattern in better_pattern_generator(one_giant_barcode):
-    if check_rainbow(pattern, one_giant_barcode):
-        print(f"Part 2: {len(pattern)}")
+for length in range(1, len(one_giant_barcode)):
+    if rainbow_checker_and_filler(one_giant_barcode[:length], one_giant_barcode):
+        print(f"Part 2: {length}")
         break
